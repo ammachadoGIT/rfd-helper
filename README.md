@@ -14,6 +14,10 @@ A userscript for [RedFlagDeals Hot Deals](https://forums.redflagdeals.com/hot-de
 
 1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/).
 2. Create a new script and paste the contents of `auto-hide-threads.js` into it (or open the raw file to install it).
+3. Save and enable the script.
+4. Visit `https://forums.redflagdeals.com/hot-deals-f*` — the floating button should appear in the bottom-right corner.
+
+> **Requirement:** the script only works in the **Classic** forum view on [forums.redflagdeals.com](https://forums.redflagdeals.com/). The selectors it relies on (thread rows, vote counts, retailer tags, title links) are specific to Classic mode; it will not hide threads or show the settings button in the new/default view.
 
 ### Personal defaults
 
@@ -25,9 +29,7 @@ RETAILERS=Real Canadian Superstore
 WORDS=Android,PS5,Fitbit
 ```
 
-Then run `node build.js` to generate `dist/auto-hide-threads.user.js`, which bakes those values into the defaults to install in Tampermonkey. Lists accept newlines or commas; leave `THRESHOLD` empty to disable score filtering.
-3. Save and enable the script.
-4. Visit `https://forums.redflagdeals.com/hot-deals-f*` — the floating button should appear in the bottom-right corner.
+Then run `node build.js` to generate `dist/auto-hide-threads.user.js`, which bakes those values into the defaults to install in Tampermonkey. Lists accept newlines or commas (a single keyword cannot contain a literal comma); leave `THRESHOLD` empty to disable score filtering.
 
 ## Configuration
 

@@ -12,14 +12,13 @@
     'use strict';
 
     // ---------------------------------------------------------------------
-    // Default configuration. The score threshold is the current value (-2).
+    // Default configuration (empty). Personal values live in .env and are
+    // injected by `node build.js` into dist/auto-hide-threads.user.js.
     // ---------------------------------------------------------------------
     const DEFAULT_CONFIG = {
-        threshold: -2,
-        retailers: ['Real Canadian Superstore'],
-        words: ['Android', 'PS5', 'Fitbit', 'Flash Drive', 'vacuum', 'speaker', 'bidet', 'airpods', 'drill',
-                'wrench', 'KEYBOARD', 'LAPTOP', 'speakers', 'QC', 'headphones', 'earbuds', 'charger',
-                'quebec only', 'qc only', 'filament', 'gaming mouse', 'gaming monitor', 'lego', 'qhd monitor']
+        threshold: null,
+        retailers: [],
+        words: []
     };
 
     const STORAGE_KEY = 'rfd_thread_hider_config';
@@ -85,7 +84,7 @@
 
             // 1) Low score threads
             const scoreElement = thread.querySelector('dl.post_voting dd.total_count');
-            if (scoreElement) {
+            if (scoreElement && typeof config.threshold === 'number') {
                 const scoreText = scoreElement.textContent.trim();
                 const score = extractScore(scoreText);
                 if (score < config.threshold) {
@@ -170,7 +169,7 @@
             <p style="margin:0 0 16px;color:#666;font-size:12px;">One entry per line. Changes are saved locally and applied after reloading the page.</p>
 
             <label style="display:block;font-weight:600;margin-bottom:4px;">Score threshold</label>
-            <p style="margin:0 0 6px;color:#666;font-size:12px;">Hide threads whose score is <em>lower</em> than this number.</p>
+            <p style="margin:0 0 6px;color:#666;font-size:12px;">Hide threads whose score is <em>lower</em> than this number. Leave empty to disable score filtering.</p>
             <input id="rfd-threshold" type="number" step="1" style="width:120px;padding:6px;border:1px solid #ccc;border-radius:6px;font-size:14px;margin-bottom:16px;">
 
             <label style="display:block;font-weight:600;margin-bottom:4px;">Retailers (tags) to hide</label>
@@ -196,7 +195,7 @@
         const wordsInput = panel.querySelector('#rfd-words');
 
         function fillForm(cfg) {
-            thresholdInput.value = cfg.threshold;
+            thresholdInput.value = cfg.threshold ?? '';
             retailersInput.value = cfg.retailers.join('\n');
             wordsInput.value = cfg.words.join('\n');
         }
@@ -230,7 +229,7 @@
         panel.querySelector('#rfd-save').addEventListener('click', () => {
             const newThreshold = parseInt(thresholdInput.value, 10);
             const newConfig = {
-                threshold: Number.isNaN(newThreshold) ? DEFAULT_CONFIG.threshold : newThreshold,
+                threshold: Number.isNaN(newThreshold) ? null : newThreshold,
                 retailers: parseLines(retailersInput),
                 words: parseLines(wordsInput)
             };

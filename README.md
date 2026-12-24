@@ -13,7 +13,19 @@ A userscript for [RedFlagDeals Hot Deals](https://forums.redflagdeals.com/hot-de
 ## Installation
 
 1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/).
-2. Create a new script and paste the contents of `script.js` into it (or open the raw file to install it).
+2. Create a new script and paste the contents of `auto-hide-threads.js` into it (or open the raw file to install it).
+
+### Personal defaults
+
+Built-in defaults in `auto-hide-threads.js` are empty. Put your own values in a `.env` file (gitignored):
+
+```env
+THRESHOLD=-2
+RETAILERS=Real Canadian Superstore
+WORDS=Android,PS5,Fitbit
+```
+
+Then run `node build.js` to generate `dist/auto-hide-threads.user.js`, which bakes those values into the defaults to install in Tampermonkey. Lists accept newlines or commas; leave `THRESHOLD` empty to disable score filtering.
 3. Save and enable the script.
 4. Visit `https://forums.redflagdeals.com/hot-deals-f*` — the floating button should appear in the bottom-right corner.
 
@@ -25,7 +37,7 @@ Click **⚙ Hide Filters** in the bottom-right corner of the forum page. The mod
 
 | Field | Description | Format |
 | --- | --- | --- |
-| **Score threshold** | Hide threads with a score *lower* than this number. | Integer (default `-2`) |
+| **Score threshold** | Hide threads with a score *lower* than this number. Leave empty to disable score filtering. | Integer |
 | **Retailers (tags) to hide** | Hide threads whose retailer tag contains any of these names. | One per line |
 | **Title keywords to hide** | Hide threads whose title contains any of these words/phrases. | One per line |
 
